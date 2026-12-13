@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Azure OpenAI's limit line, `Please retry after 6 seconds.`, sets the wake-up six seconds on, and `try again after 2 minutes` is read the same way. Before, `retry after` was not read, so the night waited `retry_minutes` instead. Qwen's `retry after the reset time`, with no span, is still not a wait (#229).
 - `sleepytoken config` fails on `max_tasks = 0` with the same error as `sleepytoken run` (`max_tasks must be at least 1`). Before, it showed `budget 0 tasks` as if the file were fine, and the night then failed at bedtime (#215, #228 by @cykaan).
 - `retry_minutes = 0` in the config fails with `retry_minutes in config must be at least 1`, in `sleepytoken run` and `sleepytoken config`, like `run_minutes = 0`. Before, `config` showed `0m retry` as if the file were fine, and an agent that hit a limit without a reset time was asked again at once, all night (#223, #225 by @cykaan).
 - Task folder names keep accented Latin letters as plain ones, so `Çeviri dosyalarını güncelle` becomes `ceviri-dosyalarini-guncelle` instead of `eviri-dosyalar-n-g-ncelle`, and `Straße` becomes `strasse`. A title with no Latin letters still gives `task` (#218).
