@@ -1205,10 +1205,10 @@ Pro covers teams up to five people, with a trial of seven days.
 
     #[test]
     fn org_extensions_ignore_case() {
-        for name in ["inbox.ORG", "Plans.Org", "todo.org"] {
+        for name in ["a.org", "B.ORG", "c.Org", "inbox.ORG", "Plans.Org"] {
             assert!(is_org(Path::new(name)), "{name}");
         }
-        for name in ["x.org_archive", "notes.md", "org"] {
+        for name in ["d.org_archive", "e.org~", "notes.md", "org"] {
             assert!(!is_org(Path::new(name)), "{name}");
         }
     }
